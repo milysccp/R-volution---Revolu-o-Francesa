@@ -1,0 +1,398 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400&display=swap');
+
+:root {
+    --cor-fundo-azul: #081224;       /* Fundo principal Azul Marinho Escuro */
+    --cor-azul-royal: #0F264C;       /* Azul da Bandeira da França */
+    --cor-azul-escuro: #0A172A;      /* Azul Profundo */
+    --cor-escuro: #1E1C21;           /* Escuro base do Banner original */
+    --cor-vinho: #641625;            /* Vermelho Vinho Profundo */
+    --cor-vermelho-franca: #B81D2C;  /* Vermelho Vivo da Bandeira */
+    --cor-terracota: #9E2A2B;        /* Vermelho Terracota */
+    --cor-dourado: #D4AF37;          /* Dourado Imperial */
+    --cor-dourado-suave: #E6C875;    /* Dourado Claro para textos/badges */
+    --cor-branco: #FFFFFF;           /* Branco Puro da Bandeira */
+    --cor-gelo: #F8F9FA;             /* Branco Suave */
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: radial-gradient(circle at top center, #0E1F3D 0%, var(--cor-fundo-azul) 65%, #050B16 100%);
+    color: var(--cor-gelo);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, .font-serif, .fonte-titulo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+}
+
+.fonte-editorial {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: #2B2D35;
+}
+
+.text-vinho { color: var(--cor-vinho) !important; }
+.text-terracota { color: var(--cor-vermelho-franca) !important; }
+.text-azul { color: var(--cor-azul-royal) !important; }
+.text-dourado { color: var(--cor-dourado-suave) !important; }
+.bg-vinho-suave { background-color: rgba(255, 255, 255, 0.96) !important; }
+.border-dourado { border-color: rgba(212, 175, 55, 0.55) !important; }
+
+/* Barra de Progresso Tricolor no Topo */
+#progresso-leitura {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #002395 33.3%, #FFFFFF 33.3%, #FFFFFF 66.6%, #ED2939 66.6%);
+    width: 0%;
+    z-index: 9999;
+}
+
+/* ==========================================================================
+   HEADER E NAVEGAÇÃO
+   ========================================================================== */
+.topo {
+    background-color: rgba(6, 14, 28, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 14px 0;
+    border-bottom: 2px solid var(--cor-dourado);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+}
+
+.brand h1 {
+    font-size: 21px;
+    color: var(--cor-branco);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.brand small {
+    color: var(--cor-dourado-suave);
+    font-size: 9.5px;
+    letter-spacing: 2px;
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.menu-nav .nav-link {
+    color: rgba(255, 255, 255, 0.88) !important;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 8px 10px !important;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.menu-nav .nav-link:hover,
+.menu-nav .nav-link.active {
+    color: var(--cor-dourado-suave) !important;
+}
+
+.menu-nav .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 10px;
+    right: 10px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cor-dourado), var(--cor-vermelho-franca));
+}
+
+/* ==========================================================================
+   BANNERS E HEADERS DE PÁGINA (VERMELHO / VINHO ORIGINAL)
+   ========================================================================== */
+.page-header, .banner-pagina {
+    background: linear-gradient(135deg, var(--cor-escuro) 0%, var(--cor-vinho) 65%, #360B14 100%);
+    color: var(--cor-branco);
+    padding: 55px 0;
+    margin-bottom: 45px;
+    border-bottom: 3px solid var(--cor-dourado);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.tag-capitulo, .subtitulo-hero {
+    display: inline-block;
+    color: var(--cor-dourado-suave);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 15px;
+    border: 1px solid var(--cor-dourado);
+    border-radius: 50px;
+    background: rgba(30, 28, 33, 0.55);
+    margin-bottom: 12px;
+}
+
+/* Títulos das Seções sobre o Fundo Azul Escuro */
+.subtitulo-secao {
+    display: block;
+    color: var(--cor-dourado-suave);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.titulo-principal {
+    color: var(--cor-branco);
+    font-size: 29px;
+}
+
+section .text-muted {
+    color: rgba(255, 255, 255, 0.72) !important;
+}
+
+/* Divisor Tricolor da Bandeira da França com Dourado */
+.divisor-artistico {
+    width: 90px;
+    height: 4px;
+    background: linear-gradient(90deg, #1E40AF 0%, #1E40AF 32%, #FFFFFF 34%, #FFFFFF 66%, #DC2626 68%, #DC2626 100%);
+    margin-top: 12px;
+    border-radius: 2px;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.45);
+}
+
+/* ==========================================================================
+   CARDS BRANCOS COM DETALHES EM VERMELHO, AZUL E DOURADO
+   ========================================================================== */
+.card-ruptura, .card-pilar {
+    background-color: var(--cor-branco);
+    color: #1E2028;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-top: 5px solid var(--cor-vermelho-franca);
+    border-radius: 8px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.card-ruptura:hover, .card-pilar:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px rgba(184, 29, 44, 0.25), 0 0 0 1px var(--cor-dourado);
+}
+
+.card-destaque-azul { border-top-color: var(--cor-azul-royal); }
+.card-destaque-vermelho { border-top-color: var(--cor-vermelho-franca); }
+.card-destaque-ouro { border-top-color: var(--cor-dourado); }
+
+.card-ruptura h3, .card-ruptura h4, .card-pilar h4 {
+    color: var(--cor-azul-royal);
+}
+
+.card-ruptura .text-muted,
+.card-pilar .text-muted {
+    color: #5A606E !important;
+}
+
+.numero {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--cor-vermelho-franca);
+    text-shadow: 1px 1px 0px rgba(212, 175, 55, 0.35);
+}
+
+.badge-pilar {
+    background: linear-gradient(135deg, var(--cor-vinho), var(--cor-vermelho-franca));
+    color: var(--cor-branco);
+    border: 1px solid var(--cor-dourado);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 4px 11px;
+    border-radius: 20px;
+}
+
+/* ==========================================================================
+   MOLDURAS E ESPAÇOS PARA IMAGENS
+   ========================================================================== */
+.image-slot {
+    background-color: #EEF2F7;
+    border: 2px dashed var(--cor-dourado);
+    border-radius: 8px;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 18px;
+    color: var(--cor-azul-royal);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.image-slot:hover {
+    border-color: var(--cor-vermelho-franca);
+    background-color: #E2E8F0;
+}
+
+.image-slot img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ==========================================================================
+   BOTÕES TRICOLORES / VERMELHO & DOURADO
+   ========================================================================== */
+.btn-carmesim, .btn-vinho {
+    background: linear-gradient(135deg, var(--cor-vermelho-franca) 0%, var(--cor-vinho) 100%);
+    color: var(--cor-branco);
+    border: 1px solid var(--cor-dourado);
+    padding: 12px 24px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 5px;
+    box-shadow: 0 4px 14px rgba(184, 29, 44, 0.35);
+    transition: all 0.3s ease;
+}
+
+.btn-carmesim:hover, .btn-vinho:hover {
+    background: linear-gradient(135deg, #D12233 0%, var(--cor-terracota) 100%);
+    color: var(--cor-branco);
+    border-color: var(--cor-dourado-suave);
+    transform: translateY(-2px);
+}
+
+.btn-outline-dark {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--cor-branco);
+    border: 1px solid var(--cor-dourado);
+    padding: 11px 22px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-dark:hover, .btn-outline-dark.active {
+    background-color: var(--cor-branco);
+    color: var(--cor-azul-royal);
+    border-color: var(--cor-branco);
+}
+
+/* ==========================================================================
+   LINHA DO TEMPO VERTICAL (TRICOLOR + DOURADO)
+   ========================================================================== */
+.timeline-wrapper {
+    position: relative;
+    padding-left: 2rem;
+    border-left: 3px solid var(--cor-vermelho-franca);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.52rem;
+    top: 1.2rem;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--cor-dourado);
+    border: 3px solid var(--cor-branco);
+    box-shadow: 0 0 0 3px var(--cor-vermelho-franca);
+}
+
+.ano-badge {
+    background: linear-gradient(90deg, var(--cor-azul-royal), var(--cor-vinho));
+    color: var(--cor-dourado-suave);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 5px 12px;
+    border-radius: 4px;
+}
+
+/* Animação Reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+}
+.reveal.ativo {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   RODAPÉ
+   ========================================================================== */
+.rodape {
+    background: linear-gradient(180deg, #0A172A 0%, #050B16 100%);
+    color: #cbd5e1;
+    padding: 45px 0 30px 0;
+    border-top: 3px solid var(--cor-vermelho-franca);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.badge-institucional {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    color: var(--cor-dourado-suave);
+    border: 1px solid var(--cor-dourado);
+    background: rgba(184, 29, 44, 0.15);
+    padding: 5px 14px;
+    border-radius: 20px;
+}
+
+.rodape h3 {
+    color: var(--cor-branco);
+    font-size: 20px;
+}
+
+.rodape .devs {
+    margin: 20px auto;
+    padding-top: 16px;
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.rodape .copy {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE
+   ========================================================================== */
+@media (max-width: 1199px) {
+    .topo .navbar-collapse {
+        background-color: rgba(6, 14, 28, 0.98);
+        padding: 15px;
+        margin-top: 12px;
+        border-radius: 8px;
+        border: 1px solid var(--cor-dourado);
+    }
+    .menu-nav .nav-link.active::after { display: none; }
+}
+
+@media (max-width: 768px) {
+    .page-header { padding: 40px 0; text-align: center; }
+    .page-header h1 { font-size: 26px !important; }
+    .timeline-wrapper { padding-left: 1.3rem; margin-left: 0 !important; }
+    .timeline-item::before { left: -1.82rem; }
+}
