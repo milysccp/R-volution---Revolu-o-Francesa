@@ -5,7 +5,6 @@ ini_set('display_startup_errors', '1');
 error_reporting(E_ALL);
 
 try {
-    // 1. Cria toda a estrutura de pastas graváveis em /tmp
     $dirs = [
         '/tmp/storage/app/public',
         '/tmp/storage/framework/cache/data',
@@ -22,23 +21,17 @@ try {
         }
     }
 
-    // 2. Cria o banco SQLite vazio em /tmp para evitar erro de escrita
-    if (!file_exists('/tmp/database.sqlite')) {
-        touch('/tmp/database.sqlite');
-    }
-
-    // 3. Garante que as variáveis de ambiente cheguem ao Laravel via putenv e $_ENV
     $forcedEnv = [
+        'APP_DEBUG'          => 'true',
         'APP_CONFIG_CACHE'   => '/tmp/bootstrap/cache/config.php',
         'APP_EVENTS_CACHE'   => '/tmp/bootstrap/cache/events.php',
         'APP_PACKAGES_CACHE' => '/tmp/bootstrap/cache/packages.php',
         'APP_ROUTES_CACHE'   => '/tmp/bootstrap/cache/routes.php',
         'APP_SERVICES_CACHE' => '/tmp/bootstrap/cache/services.php',
         'VIEW_COMPILED_PATH' => '/tmp/storage/framework/views',
-        'DB_CONNECTION'      => 'sqlite',
-        'DB_DATABASE'        => '/tmp/database.sqlite',
+        'DB_CONNECTION'      => 'array',
         'CACHE_STORE'        => 'array',
-        'SESSION_DRIVER'     => 'array',
+        'SESSION_DRIVER'     => 'cookie',
         'LOG_CHANNEL'        => 'stderr',
     ];
 
@@ -48,7 +41,6 @@ try {
         $_SERVER[$key] = $val;
     }
 
-    // 4. Inicia o ponto de entrada oficial do Laravel
     require __DIR__ . '/../public/index.php';
 
 } catch (\Throwable $e) {

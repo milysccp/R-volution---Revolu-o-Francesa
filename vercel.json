@@ -33,7 +33,7 @@
             "dest": "/api/index.php"
         }
     ],
-    "env": {
+   "env": {
         "APP_NAME": "RUPTURA",
         "APP_ENV": "production",
         "APP_DEBUG": "true",
@@ -44,11 +44,10 @@
         "APP_ROUTES_CACHE": "/tmp/bootstrap/cache/routes.php",
         "APP_SERVICES_CACHE": "/tmp/bootstrap/cache/services.php",
         "VIEW_COMPILED_PATH": "/tmp/storage/framework/views",
-        "DB_CONNECTION": "sqlite",
-        "DB_DATABASE": "/tmp/database.sqlite",
+        "DB_CONNECTION": "array",
         "CACHE_STORE": "array",
         "CACHE_DRIVER": "array",
         "LOG_CHANNEL": "stderr",
-        "SESSION_DRIVER": "array"
+        "SESSION_DRIVER": "cookie"
     }
 }
