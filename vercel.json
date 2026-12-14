@@ -9,6 +9,10 @@
     },
     "routes": [
         {
+            "src": "/build/(.*)",
+            "dest": "/build/$1"
+        },
+        {
             "src": "/css/(.*)",
             "dest": "/css/$1"
         },
@@ -21,8 +25,8 @@
             "dest": "/img/$1"
         },
         {
-            "src": "/build/(.*)",
-            "dest": "/build/$1"
+            "src": "/favicon.ico",
+            "dest": "/favicon.ico"
         },
         {
             "src": "/(.*)",
@@ -30,8 +34,10 @@
         }
     ],
     "env": {
+        "APP_NAME": "RUPTURA",
         "APP_ENV": "production",
         "APP_DEBUG": "true",
+        "APP_URL": "https://r-volution-revolu-o-francesa-gold.vercel.app",
         "APP_CONFIG_CACHE": "/tmp/bootstrap/cache/config.php",
         "APP_EVENTS_CACHE": "/tmp/bootstrap/cache/events.php",
         "APP_PACKAGES_CACHE": "/tmp/bootstrap/cache/packages.php",
@@ -43,6 +49,7 @@
         "CACHE_STORE": "array",
         "CACHE_DRIVER": "array",
         "LOG_CHANNEL": "stderr",
-        "SESSION_DRIVER": "array"
+        "SESSION_DRIVER": "array",
+        "QUEUE_CONNECTION": "sync"
     }
 }

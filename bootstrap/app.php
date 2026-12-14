@@ -17,8 +17,8 @@ $app = Application::configure(basePath: dirname(__DIR__))
         //
     })->create();
 
-if (str_starts_with(__DIR__, '/var/task')) {
-        $app->useStoragePath('/tmp/storage');
-    }
-    
+if (is_dir('/tmp/storage')) {
+    $app->useStoragePath('/tmp/storage');
+}
+
 return $app;
