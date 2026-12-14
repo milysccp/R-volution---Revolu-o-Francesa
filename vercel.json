@@ -1,32 +1,34 @@
 {
     "version": 2,
     "framework": null,
-    "outputDirectory": "public",
+    "buildCommand": "npm run build && mkdir -p dist",
+    "outputDirectory": "dist",
     "functions": {
-        "api/index.php": {
-            "runtime": "vercel-php@0.7.3"
+        "api/*.php": {
+            "runtime": "vercel-php@0.7.3",
+            "includeFiles": "{app,bootstrap,config,database,public,resources,routes,vendor}/**"
         }
     },
     "routes": [
         {
             "src": "/build/(.*)",
-            "dest": "/build/$1"
+            "dest": "/public/build/$1"
         },
         {
             "src": "/css/(.*)",
-            "dest": "/css/$1"
+            "dest": "/public/css/$1"
         },
         {
             "src": "/js/(.*)",
-            "dest": "/js/$1"
+            "dest": "/public/js/$1"
         },
         {
             "src": "/img/(.*)",
-            "dest": "/img/$1"
+            "dest": "/public/img/$1"
         },
         {
-            "src": "/favicon.ico",
-            "dest": "/favicon.ico"
+            "src": "/api/test",
+            "dest": "/api/test.php"
         },
         {
             "src": "/(.*)",
@@ -49,7 +51,6 @@
         "CACHE_STORE": "array",
         "CACHE_DRIVER": "array",
         "LOG_CHANNEL": "stderr",
-        "SESSION_DRIVER": "array",
-        "QUEUE_CONNECTION": "sync"
+        "SESSION_DRIVER": "array"
     }
 }
